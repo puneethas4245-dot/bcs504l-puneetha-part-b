@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Diary Manager | Puneetha Kumara S</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Internship Diary Manager</h1>
+      <p class="subtitle">Puneetha Kumara S &bull; 4PM25CS406 &bull; BCS504L Part B</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Progress Summary -->
+    <section class="card progress-card">
+      <div class="progress-header">
+        <h2>Internship Progress</h2>
+        <span id="progress-text">0 / 16 Weeks Logged (0%)</span>
+      </div>
+      <div class="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <!-- Entry Form -->
+    <section class="card">
+      <h2 id="form-title">Add Weekly Entry</h2>
+      <form id="diary-form">
+        <input type="hidden" id="entry-id" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="entry-week">Week Number</label>
+            <input type="number" id="entry-week" min="1" max="16" required placeholder="e.g., 1" />
+          </div>
+
+          <div class="form-group">
+            <label for="entry-date">Date</label>
+            <input type="date" id="entry-date" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="entry-title">Task / Topic Title</label>
+            <input type="text" id="entry-title" required placeholder="e.g., Frontend Layout & CSS Styling" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="entry-summary">Work Summary</label>
+            <textarea id="entry-summary" rows="3" required placeholder="Describe tasks completed, tools used, and key learnings..."></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Program Outcomes (POs) Mapped</label>
+            <div class="po-grid" id="po-checkboxes">
+              <label><input type="checkbox" value="PO1" /> PO1</label>
+              <label><input type="checkbox" value="PO2" /> PO2</label>
+              <label><input type="checkbox" value="PO3" /> PO3</label>
+              <label><input type="checkbox" value="PO4" /> PO4</label>
+              <label><input type="checkbox" value="PO5" /> PO5</label>
+              <label><input type="checkbox" value="PO6" /> PO6</label>
+              <label><input type="checkbox" value="PO7" /> PO7</label>
+              <label><input type="checkbox" value="PO8" /> PO8</label>
+              <label><input type="checkbox" value="PO9" /> PO9</label>
+              <label><input type="checkbox" value="PO10" /> PO10</label>
+              <label><input type="checkbox" value="PO11" /> PO11</label>
+              <label><input type="checkbox" value="PO12" /> PO12</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Save Entry</button>
+          <button type="button" class="btn btn-secondary" id="cancel-btn" hidden>Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Entries & Export -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Logged Entries (<span id="entry-count">0</span>)</h2>
+        <div class="export-actions">
+          <button type="button" class="btn btn-outline" id="export-json-btn">Export JSON</button>
+          <button type="button" class="btn btn-outline" id="export-csv-btn">Export CSV</button>
+        </div>
+      </div>
+
+      <div id="entries-list" class="entries-list">
+        <p class="empty-state">No entries logged yet. Add your first weekly entry above.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Puneetha Kumara S (4PM25CS406) &bull; Data stored locally in your browser</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
